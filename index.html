@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李帅 · AIGC 影像与视觉作品集 (2026)</title>
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+<body>
+  <!-- 顶部导航栏 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-monogram">LS</span>
+        <span class="brand-name">李帅 · 作品集</span>
+        <span class="brand-role">AIGC FILM &amp; VISUAL</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="#films" class="nav-link">影像作品</a>
+        <a href="#gallery" class="nav-link">角色与画廊</a>
+        <a href="#pipeline" class="nav-link">创作管线</a>
+        <a href="#about" class="nav-link">关于作者</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="btn btn-primary btn-sm" data-open-film="tailor-shop">▶ 播放主打短片</button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-label="展开导航菜单">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 电影感首屏 Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">2026 AIGC PORTFOLIO ARCHIVE</span>
+          <h1 class="hero-title">用可控的 AI 管线，<br>拍出有温度的影像。</h1>
+          <p class="hero-desc">
+            本作品集完整收录 2026 年度 AIGC 课程与个人创作实践，涵盖城市人文剧情短片、国家级非遗纪录短片、AI 翻唱青春 MV、3C 商业产品广告以及原创角色三视图与平面视觉实验。所有成片、关键帧与音轨均支持本地直接播放查阅。
+          </p>
+          <div class="hero-actions">
+            <a href="#films" class="btn btn-primary">浏览全部影像作品</a>
+            <a href="#gallery" class="btn btn-outline">查看角色与视觉画廊</a>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-val num">4 部</div>
+              <div class="hero-stat-lbl">1080p 完整成片</div>
+            </div>
+            <div>
+              <div class="hero-stat-val num">43+</div>
+              <div class="hero-stat-lbl">锁首帧关键图资产</div>
+            </div>
+            <div>
+              <div class="hero-stat-val num">20+</div>
+              <div class="hero-stat-lbl">角色设定与平面稿</div>
+            </div>
+            <div>
+              <div class="hero-stat-val num">100%</div>
+              <div class="hero-stat-lbl">分镜考据全留痕</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 主打作品放映卡片 -->
+        <div class="hero-reel-card" data-open-film="tailor-shop" role="button" tabindex="0" aria-label="播放主打作品 老街裁缝铺">
+          <img src="assets/posters/tailor-cover.jpg" alt="主打作品：老街裁缝铺 剧照">
+          <div class="hero-reel-overlay">
+            <span class="reel-badge">年度主打 · 期末人文剧情短片</span>
+            <div class="reel-play-row">
+              <div>
+                <div style="font-size:0.8rem;color:var(--accent);font-weight:700;letter-spacing:0.08em;">FEATURED FILM · 03:10</div>
+                <div style="font-size:1.38rem;font-weight:800;margin-top:2px;">《老街裁缝铺》</div>
+                <div style="font-size:0.86rem;color:var(--ink-secondary);">点击直接打开内置影院放映厅，观看 1080p 成片与 6 镜剧照</div>
+              </div>
+              <span class="play-circle" aria-hidden="true">▶</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四大影像作品区 -->
+    <section class="section" id="films">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">SELECTED FILMS</span>
+            <h2 class="section-title">核心 AIGC 影像作品</h2>
+            <p class="section-sub">点击任意作品卡片，可在内置放映厅观看完整 1080p 成片、切换备选版本、试听 AI 原声并查阅关键帧资产。</p>
+          </div>
+          <div class="filter-tabs" id="film-tabs" role="tablist" aria-label="影像作品分类筛选">
+            <button type="button" class="btn btn-sm btn-ghost active" data-cat="全部">全部 (4)</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-cat="剧情短片">剧情短片</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-cat="非遗纪录">非遗纪录</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-cat="AI MV">AI MV</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-cat="商业广告">商业广告</button>
+          </div>
+        </div>
+
+        <div class="films-grid" id="films-grid"></div>
+      </div>
+    </section>
+
+    <!-- 角色设定与视觉实验画廊 -->
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">CONCEPT &amp; CHARACTER ARCHIVE</span>
+            <h2 class="section-title">角色设定与视觉实验画廊</h2>
+            <p class="section-sub">收录角色一致性锚点图、古风三视图、原创 IP 潮流换装与平面构成实验，点击任意作品可进入高清灯箱翻阅。</p>
+          </div>
+          <div class="filter-tabs" id="gallery-tabs" role="tablist" aria-label="画廊分类筛选">
+            <button type="button" class="btn btn-sm btn-ghost active" data-group="全部">全部展示</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-group="角色设定">角色设定</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-group="潮玩换装">潮玩换装</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-group="平面实验">平面实验</button>
+            <button type="button" class="btn btn-sm btn-ghost" data-group="关键帧精选">关键帧精选</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- AIGC 工业化创作管线 -->
+    <section class="section" id="pipeline">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker">PRODUCTION WORKFLOW</span>
+            <h2 class="section-title">标准化 AIGC 影像制作管线</h2>
+            <p class="section-sub">拒绝盲目抽卡——从一手资料考据、角色锚点锁定到响度标准化成片，全流程可复现、可质检。</p>
+          </div>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="pipe-card">
+            <div class="pipe-step">STEP 01</div>
+            <h3>考据台账与分镜脚本</h3>
+            <p>建立可溯源的题材考据包与三幕剧本，逐镜规划景别、运镜、光影色调与情绪弧线，输出结构化分镜表。</p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-step">STEP 02</div>
+            <h3>角色锚点与 1K 关键图</h3>
+            <p>先锁定人物定妆参考图与服装特征词，使用 Nano Banana 生成 1K 关键帧，严格执行视觉一致性复核。</p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-step">STEP 03</div>
+            <h3>锁首帧动态视频生成</h3>
+            <p>基于已确认关键帧通过 Veo 3.1 Lite 锁首帧生视频，记录每次生成参数、失败重试留痕与动作节奏。</p>
+          </article>
+          <article class="pipe-card">
+            <div class="pipe-step">STEP 04</div>
+            <h3>声画精剪与响度质检</h3>
+            <p>搭配物理写实音效、AI 翻唱或钢琴配乐，在 Premiere / FFmpeg 中完成精准卡点、-16 LUFS 响度与六点抽帧验收。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 关于创作者与目录归档说明 -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="about-card">
+          <div>
+            <span class="kicker">ABOUT THE CREATOR</span>
+            <h2 class="section-title" style="margin-bottom:14px;">李帅 · AIGC 影像与视觉创作者</h2>
+            <p style="margin:0 0 18px;color:var(--ink-secondary);">
+              专注于 AI 辅助叙事短片、品牌商业视觉、角色一致性设定与音画融合后期制作。擅长将传统影视分镜思维与前沿生成式工具结合，完成从前期策划、提示词工程到后期剪辑调色的端到端交付。
+            </p>
+            <div class="tag-row" style="margin-bottom:0;">
+              <span class="tag">Google Flow / Veo 3.1</span>
+              <span class="tag">Nano Banana 关键图</span>
+              <span class="tag">Adobe Premiere Pro</span>
+              <span class="tag">Photoshop / 角色三视图</span>
+              <span class="tag">AI 音乐翻唱与混音</span>
+              <span class="tag">FFmpeg 自动化封装</span>
+            </div>
+          </div>
+          <div class="detail-box">
+            <h4>本地作品目录归档索引</h4>
+            <ul class="spec-rows">
+              <li><span style="color:var(--ink-muted)">期末/</span><span>《老街裁缝铺》成片、分镜与答辩 PPT</span></li>
+              <li><span style="color:var(--ink-muted)">非遗短片/</span><span>《泥凳上的竹拍》全套 28 镜与考据包</span></li>
+              <li><span style="color:var(--ink-muted)">mv/</span><span>《夏天的风》1080p MV 与 AI 翻唱音轨</span></li>
+              <li><span style="color:var(--ink-muted)">广告/</span><span>Dyson Supersonic 38s 广告与 XML 工程</span></li>
+              <li><span style="color:var(--ink-muted)">杂乱/</span><span>道士三视图、3D 模型、IP 换装与 PSD</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 李帅 · AIGC 个人作品集（纯原生 HTML / CSS / JS · 本地离线可放映）</span>
+      <a href="#top" style="color:var(--accent);">返回顶部 ↑</a>
+    </div>
+  </footer>
+
+  <!-- 影院级作品放映模态框 -->
+  <div class="modal-backdrop" id="cinema-modal" role="dialog" aria-modal="true" aria-labelledby="cinema-title">
+    <div class="cinema-dialog">
+      <div class="cinema-head">
+        <div>
+          <h3 id="cinema-title" style="margin:0;font-size:1.2rem;">作品放映</h3>
+          <div id="cinema-sub" style="font-size:0.8rem;color:var(--ink-muted);margin-top:2px;"></div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-close-cinema">关闭放映厅 ×</button>
+      </div>
+      <div class="cinema-body" id="cinema-body"></div>
+    </div>
+  </div>
+
+  <!-- 高清画廊灯箱模态框 -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="高清图片预览">
+    <div class="lightbox-dialog">
+      <div class="lightbox-img-wrap" id="lb-img-wrap">
+        <img id="lb-img" src="" alt="预览图">
+      </div>
+      <div class="lightbox-bar">
+        <div>
+          <strong id="lb-title" style="font-size:1rem;"></strong>
+          <div id="lb-sub" style="font-size:0.84rem;color:var(--ink-secondary);"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="lb-counter" class="num" style="font-size:0.84rem;color:var(--ink-muted);margin-right:6px;"></span>
+          <button type="button" class="btn btn-outline btn-sm" id="lb-prev">← 上一张</button>
+          <button type="button" class="btn btn-outline btn-sm" id="lb-next">下一张 →</button>
+          <button type="button" class="btn btn-primary btn-sm" id="lb-close">关闭 ×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/portfolio-data.js"></script>
+  <script src="assets/js/portfolio.js"></script>
+</body>
+</html>
